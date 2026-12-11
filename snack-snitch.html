@@ -333,8 +333,13 @@ html.keyboard-open #edit[open]{position:fixed;inset:auto 0 auto;top:calc(var(--v
 #summary .macro-head-carbs .dash-macro-word{transform:skewX(-7deg);transform-origin:left center}
 /* Extra chunky, rounded Fat wordmark; leave its droplet icon and numeric values unchanged. */
 #summary .dash-macro-label .dash-macro-word{color:inherit}
-#summary .macro-head-fat .dash-macro-word{display:inline-block;font-family:"Arial Rounded MT Bold",ui-rounded,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:1000;letter-spacing:.055em;-webkit-text-stroke:.85px currentColor;paint-order:stroke fill;transform:scaleX(1.13);transform-origin:left center;margin-right:4px}
-@media(max-width:350px){#summary .macro-head-fat .dash-macro-word{-webkit-text-stroke:.65px currentColor;margin-right:3px}}
+/* Align macro labels and gram totals on a common visual centreline. */
+#summary .dash-line{align-items:center}
+#summary .dash-line>b{line-height:1;flex:none}
+#summary .dash-macro-label{align-self:center}
+#summary .dash-macro-word{line-height:1}
+#summary .macro-head-fat .dash-macro-word{display:inline-block;font-family:"Arial Rounded MT Bold",ui-rounded,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:1000;letter-spacing:.055em;-webkit-text-stroke:.85px currentColor;paint-order:stroke fill;transform:scaleX(1.65);transform-origin:left center;margin-right:20px}
+@media(max-width:350px){#summary .macro-head-fat .dash-macro-word{-webkit-text-stroke:.65px currentColor;transform:scaleX(1.55);margin-right:15px}}
 #summary .dash-line b{flex-shrink:0}
 @media(max-width:350px){#summary .dash-macro-label{gap:3px}#summary .dash-macro-icon{width:12px;height:12px;flex-basis:12px}}
 </style><!-- Embedded font copyright and license:
