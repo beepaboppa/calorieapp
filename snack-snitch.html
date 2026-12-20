@@ -887,6 +887,9 @@ nav::after{inset:0;background:var(--tray);border-radius:15px;z-index:-1;height:a
 #edit .edit-error{color:var(--fat);font-size:13px;line-height:1.4}
 #foodMoved{position:fixed;z-index:50;bottom:calc(var(--nav-height) + 14px);left:50%;transform:translateX(-50%);width:min(370px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 6px 5px 14px;border:1px solid var(--line);box-shadow:0 4px 16px #0b243022;background:var(--panel);color:var(--ink);font-size:14px;font-weight:600;border-radius:15px}
 #viewMovedDay{width:auto;flex:none;min-height:39px;color:var(--accent);background:var(--tint);border-radius:11px;padding:8px 12px}
+.pr-portions .pr-original{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+#historyProtein{white-space:nowrap}
+@media(max-width:350px){#history .history-switch button{font-size:13px}}
 </style><!-- Embedded font copyright and license:
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -974,10 +977,10 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
---><main><header><h1>SnackSnitch</h1><button id="settingsBtn" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header><div id="today"><div class="hidden" id="foodMoved"><span id="movedText" role="status"></span><button type="button" id="viewMovedDay">View day</button></div><p id="cloudWarning" class="hidden muted" role="status" aria-live="polite" style="font-size:12px;margin:0 0 10px;color:#946000"></p><div class="row"><button id="prev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg></button><label id="dayDisplay" class="date-display"><span id="dayText" aria-hidden="true"></span><input id="day" type="date" aria-label="Select date"></label><button id="next" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></div><section id="summary"></section><section class="composer"><textarea id="food" rows="1" aria-label="Food description" placeholder="What have you eaten?"></textarea><div class="composer-tools"><label class="photo-button" for="photo" aria-label="Attach photo" title="Attach photo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4"/></svg></label><input class="photo-input" id="photo" type="file" accept="image/*" aria-label="Attach photo"><div class="photo-attachment"><span id="photoName" class="photo-name"></span><button type="button" id="photoRemove" class="photo-remove hidden" aria-label="Remove attached image" title="Remove attached image"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><button class="primary" id="submit" aria-label="Analyse and log" title="Analyse and log"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div><div id="nutritionReuse" class="hidden" style="font-size:12px;padding:5px 0;display:flex;align-items:center;justify-content:space-between;gap:8px"><span id="nutritionReuseText" aria-live="polite"></span><label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" id="nutritionResearchAgain"> Research again</label></div></section><section class="queue-section queue-empty"><div class="queue-heading"><h2>Queue</h2><small id="queueEmpty">No pending requests.</small></div><p class="queue-overall hidden" id="submitHint" aria-live="polite"></p><div id="queue"></div></section><section><div class="diary-heading"><h2>Diary</h2><small id="diaryCount" aria-live="polite"></small></div><div id="diary"></div></section><section class="request-history"><details id="entryLogToggle"><summary><h2>Entry Log</h2><span class="entry-log-chevron" aria-hidden="true"></span></summary><div id="requestHistory"></div></details></section></div><div id="history" class="hidden"><div class="history-switch" role="group" aria-label="History view"><button type="button" id="historyDaily" aria-pressed="false">Daily</button><button type="button" id="historyWeekly" aria-pressed="true">Weekly</button><button type="button" id="historyProtein" aria-pressed="false">Rankings</button></div><section id="dailyHistory" class="hidden"><h2>Daily history</h2><div id="days"></div></section><section id="weeklyHistory"><h2>Weekly average</h2><div id="weeklyStats"></div></section><section class="hidden" id="proteinHistory" aria-labelledby="proteinHeading">
+--><main><header><h1>SnackSnitch</h1><button id="settingsBtn" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header><div id="today"><div class="hidden" id="foodMoved"><span id="movedText" role="status"></span><button type="button" id="viewMovedDay">View day</button></div><p id="cloudWarning" class="hidden muted" role="status" aria-live="polite" style="font-size:12px;margin:0 0 10px;color:#946000"></p><div class="row"><button id="prev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg></button><label id="dayDisplay" class="date-display"><span id="dayText" aria-hidden="true"></span><input id="day" type="date" aria-label="Select date"></label><button id="next" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></div><section id="summary"></section><section class="composer"><textarea id="food" rows="1" aria-label="Food description" placeholder="What have you eaten?"></textarea><div class="composer-tools"><label class="photo-button" for="photo" aria-label="Attach photo" title="Attach photo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4"/></svg></label><input class="photo-input" id="photo" type="file" accept="image/*" aria-label="Attach photo"><div class="photo-attachment"><span id="photoName" class="photo-name"></span><button type="button" id="photoRemove" class="photo-remove hidden" aria-label="Remove attached image" title="Remove attached image"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><button class="primary" id="submit" aria-label="Analyse and log" title="Analyse and log"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div><div id="nutritionReuse" class="hidden" style="font-size:12px;padding:5px 0;display:flex;align-items:center;justify-content:space-between;gap:8px"><span id="nutritionReuseText" aria-live="polite"></span><label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" id="nutritionResearchAgain"> Research again</label></div></section><section class="queue-section queue-empty"><div class="queue-heading"><h2>Queue</h2><small id="queueEmpty">No pending requests.</small></div><p class="queue-overall hidden" id="submitHint" aria-live="polite"></p><div id="queue"></div></section><section><div class="diary-heading"><h2>Diary</h2><small id="diaryCount" aria-live="polite"></small></div><div id="diary"></div></section><section class="request-history"><details id="entryLogToggle"><summary><h2>Entry Log</h2><span class="entry-log-chevron" aria-hidden="true"></span></summary><div id="requestHistory"></div></details></section></div><div id="history" class="hidden"><div class="history-switch" role="group" aria-label="History view"><button type="button" id="historyDaily" aria-pressed="false">Daily</button><button type="button" id="historyWeekly" aria-pressed="true">Weekly</button><button type="button" id="historyProtein" aria-pressed="false">Top Protein</button></div><section id="dailyHistory" class="hidden"><h2>Daily history</h2><div id="days"></div></section><section id="weeklyHistory"><h2>Weekly average</h2><div id="weeklyStats"></div></section><section class="hidden" id="proteinHistory" aria-labelledby="proteinHeading">
  <div class="pr-head"><h2 id="proteinHeading">Protein per 100 g</h2><span>All time</span><button type="button" id="proteinHelp" aria-label="How protein rankings are calculated" aria-expanded="false" aria-controls="proteinMethod"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.15"/></svg></button></div>
  <div class="hidden" id="proteinMethod">
-  <p>Foods with the same name and preparation are grouped across all days, including today. Each result is total protein divided by total food weight, multiplied by 100.</p>
+  <p>Foods with the same name and preparation are grouped across all days, including today. “As packaged” and “As sold” count as the same preparation. Raw and cooked foods stay separate. Each result is total protein divided by total food weight, multiplied by 100.</p>
   <p>≈ marks a recorded estimate of weight or nutrition. Volumes and portions need a gram equivalent. Tap a food to see its logged servings.</p>
   <p id="proteinCoverage"></p>
  </div>
@@ -1257,6 +1260,11 @@ function proteinPortionMass(f){
  const counted=text.match(/^(\d+(?:\.\d+)?)\s+[a-z]+\s*\(\s*(\d+(?:\.\d+)?)\s*(g|kg)(?:\s+total)?\s*\)(?:\s*\([^()]*\))?$/i);
  return counted&&!/\b(?:each|per|apiece)\b/i.test(text)?Number(counted[2])*conversion(counted[3],'g'):null;
 }
+// Only normalise equivalent labels in this view. Leave original diary and cache records intact.
+function proteinPrepLabel(text){
+ const prep=String(text||'').trim();
+ return /^as[\s-]+(?:sold|packaged|packed|purchased)\.?$/i.test(prep)?'As sold':prep;
+}
 function proteinRanking(entries){
  const groups=new Map();
  let missing=0,invalid=0,used=0;
@@ -1267,7 +1275,7 @@ function proteinRanking(entries){
    const mass=proteinPortionMass(f);
    if(!positive(mass)){missing++;continue}
    if(!hasNumber(f.protein)||f.protein>mass+1e-8){invalid++;continue}
-   const prep=String(f.preparation||'').trim(),key=JSON.stringify([foodAlias(name),foodAlias(prep)]);
+   const prep=proteinPrepLabel(f.preparation),key=JSON.stringify([foodAlias(name),foodAlias(prep)]);
    let group=groups.get(key);
    if(!group){
     group={key,name,prep,protein:0,mass:0,approx:false,portions:[]};
@@ -1276,7 +1284,7 @@ function proteinRanking(entries){
    const cache=f.nutritionCache||(e.items.length===1?e.nutritionCache:null);
    const approx=f.massBasis==='estimated'||/^estimated$/i.test(cache?.quality||'');
    group.mass+=mass;group.protein+=f.protein;group.approx||=approx;
-   group.portions.push({date:e.date,mass,protein:f.protein,approx});
+   group.portions.push({date:e.date,mass,protein:f.protein,approx,prep:String(f.preparation||'').trim()});
    used++;
   }
  }
@@ -1289,11 +1297,12 @@ const prDate=new Intl.DateTimeFormat('en-AU',{day:'numeric',month:'short',year:'
 const prNumber=new Intl.NumberFormat('en-AU',{maximumFractionDigits:2});
 const prDensity=new Intl.NumberFormat('en-AU',{minimumFractionDigits:1,maximumFractionDigits:1});
 function proteinPortions(row){
+ const showLabels=new Set(row.portions.map(p=>foodAlias(p.prep))).size>1;
  const byDate=row.portions.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  return '<div class="pr-portions"><div><span>Logged serving</span><span>Protein / weight</span></div>'+byDate.map(p=>{
   const dt=new Date(p.date+'T12:00:00Z');
   const date=Number.isFinite(dt.getTime())?prDate.format(dt):'Undated';
-  return '<div><span>'+esc(date)+'</span><span>'+(p.approx?'≈ ':'')+prNumber.format(p.protein)+' g / '+prNumber.format(p.mass)+' g</span></div>';
+  return '<div><span>'+esc(date)+(showLabels?'<small class="pr-original">'+esc(p.prep)+'</small>':'')+'</span><span>'+(p.approx?'≈ ':'')+prNumber.format(p.protein)+' g / '+prNumber.format(p.mass)+' g</span></div>';
  }).join('')+'</div>';
 }
 function renderProtein(){
@@ -1305,7 +1314,7 @@ function renderProtein(){
  let matched=0;
  list.style.setProperty('--rank-width',Math.max(2,String(rows.length).length)+'ch');
  list.innerHTML=rows.map((r,i)=>{
-  if(term&&!foodAlias(r.name+' '+r.prep).includes(term))return '';
+  if(term&&!foodAlias(r.name+' '+r.prep).includes(term)&&!r.portions.some(p=>foodAlias(r.name+' '+p.prep).includes(term)))return '';
   matched++;
   const amount=(r.approx?'≈ ':'')+(r.density>0&&r.density<.05?'&lt;0.1':prDensity.format(r.density));
   const sub=r.prep&&foodAlias(r.prep)!==foodAlias(r.name)?'<small>'+esc(r.prep)+'</small>':'';
